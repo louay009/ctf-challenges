@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mock Identity Provider</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 { color: #333; }
+    a {
+      display: inline-block;
+      margin: 10px 0;
+      color: #0066cc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 Mock Identity Provider</h1>
+    <p>This is a mock IdP for the SAML Roulette Casino CTF challenge.</p>
+    
+    <h2>Available Resources:</h2>
+    <ul>
+      <li><a href="/FederationMetadata/2007-06/FederationMetadata.xml">Federation Metadata (Signed XML)</a></li>
+      <li><a href="/sample-saml-response.xml">Sample SAML Response</a></li>
+      <li><a href="/hints.txt">Hints</a></li>
+      <li><a href="/tester.html">SAML Response Tester Tool</a></li>
+    </ul>
+    
+    <h2>Challenge Info:</h2>
+    <p><strong>Objective:</strong> Authenticate as admin@casino.ctf and access the vault</p>
+    <p><strong>Hint:</strong> The signed metadata contains everything you need...</p>
+  </div>
+</body>
+</html>

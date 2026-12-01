@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  casino-app:
+    build: ./casino-app
+    ports:
+      - "3000:3000"
+    environment:
+      - RAILS_ENV=production
+      - SECRET_KEY_BASE=your_secret_key_here_change_in_production
+    volumes:
+      - ./casino-app:/app
+      - ./flag:/app/flag:ro
+    depends_on:
+      - mock-idp
+    networks:
+      - casino-network
+
+  mock-idp:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./casino-app/mock-idp:/usr/share/nginx/html:ro
+      - ./casino-app/mock-idp/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - casino-network
+
+
+
+networks:
+  casino-network:
+    driver: bridge

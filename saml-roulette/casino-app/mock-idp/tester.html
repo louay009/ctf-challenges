@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SAML Response Tester</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #1e1e1e;
+      color: #d4d4d4;
+    }
+    h1 {
+      color: #4ec9b0;
+      text-align: center;
+    }
+    .container {
+      background: #252526;
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #3e3e42;
+    }
+    label {
+      display: block;
+      margin-top: 20px;
+      color: #4ec9b0;
+      font-weight: bold;
+    }
+    textarea {
+      width: 100%;
+      min-height: 300px;
+      margin-top: 10px;
+      padding: 15px;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      border: 1px solid #3e3e42;
+      border-radius: 5px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+    }
+    button {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px;
+      background: #0e639c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #1177bb;
+    }
+    .info {
+      background: #1e3a28;
+      border-left: 4px solid #4ec9b0;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 5px;
+    }
+    .warning {
+      background: #3a2e1e;
+      border-left: 4px solid #ce9178;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎰 SAML Response Tester</h1>
+    
+    <div class="info">
+      <strong>Instructions:</strong>
+      <ol>
+        <li>Craft your SAML Response XML</li>
+        <li>The XML will be automatically Base64 encoded</li>
+        <li>Submit to the Casino App's /saml/acs endpoint</li>
+        <li>Goal: Authenticate as admin@casino.ctf</li>
+      </ol>
+    </div>
+    
+    <div class="warning">
+      <strong>Hint:</strong> Check the FederationMetadata.xml for a signed structure you can abuse!
+    </div>
+    
+    <form id="samlForm" method="POST" action="http://localhost:3000/saml/acs">
+      <label for="samlXml">SAML Response XML:</label>
+      <textarea id="samlXml" placeholder="Paste your crafted SAML XML here..."></textarea>
+      
+      <input type="hidden" name="SAMLResponse" id="samlResponse">
+      
+      <button type="submit">🚀 Submit SAML Response</button>
+    </form>
+    
+    <div style="margin-top: 30px; padding: 15px; background: #252526; border: 1px solid #3e3e42; border-radius: 5px;">
+      <strong>Quick Links:</strong>
+      <ul>
+        <li><a href="http://localhost:3000" style="color: #4ec9b0;">Casino App</a></li>
+        <li><a href="http://localhost:8080" style="color: #4ec9b0;">Mock IdP</a></li>
+        <li><a href="http://localhost:8080/FederationMetadata/2007-06/FederationMetadata.xml" style="color: #4ec9b0;">Federation Metadata</a></li>
+        <li><a href="http://localhost:8080/hints.txt" style="color: #4ec9b0;">Hints</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <script>
+    document.getElementById('samlForm').addEventListener('submit', function(e) {
+      const xmlText = document.getElementById('samlXml').value.trim();
+      
+      if (!xmlText) {
+        alert('Please enter SAML XML!');
+        e.preventDefault();
+        return;
+      }
+      
+      // Base64 encode the XML
+      const base64Saml = btoa(unescape(encodeURIComponent(xmlText)));
+      document.getElementById('samlResponse').value = base64Saml;
+    });
+  </script>
+</body>
+</html>

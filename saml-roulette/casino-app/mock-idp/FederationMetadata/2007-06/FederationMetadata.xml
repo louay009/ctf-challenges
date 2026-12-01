@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE EntityDescriptor [
+  <!ATTLIST Signature xmlns CDATA "http://www.w3.org/2000/09/xmldsig#">
+]>
+<EntityDescriptor xmlns="urn:oasis:names:tc:SAML:2.0:metadata" 
+                  entityID="http://mock-idp.casino.ctf">
+  <IDPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol">
+    <KeyDescriptor use="signing">
+      <KeyInfo xmlns="http://www.w3.org/2000/09/xmldsig#">
+        <X509Data>
+          <X509Certificate>MIIDXTCCAkWgAwIBAgIJAKT7VcqLmK8tMA0GCSqGSIb3DQEBCwUAMEUxCzAJBgNVBAYTAkFVMRMwEQYDVQQIDApTb21lLVN0YXRlMSEwHwYDVQQKDBhJbnRlcm5ldCBXaWRnaXRzIFB0eSBMdGQwHhcNMjUwMTAxMDAwMDAwWhcNMjYwMTAxMDAwMDAwWjBFMQswCQYDVQQGEwJBVTETMBEGA1UECAwKU29tZS1TdGF0ZTEhMB8GA1UECgwYSW50ZXJuZXQgV2lkZ2l0cyBQdHkgTHRkMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw7qF6LxPJKKFGQS5K8bUzVxTdHdZOL5l6wYL3QR1JqJGE8lmvK5k7xBN9yBQPYZ3L4vM2QW8xFKGH5lJ3YqW9N2pK4tY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wYQIDAQABo1AwTjAdBgNVHQ4EFgQUTdW1oHwfn1sua5qe9no9ixwuT2owHwYDVR0jBBgwFoAUTdW1oHwfn1sua5qe9no9ixwuT2owDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAQmJ5WZqMKMVJM2TpfVKPLJfV8V3QW8xFKGH5lJ3YqW9N2pK4tY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY5xQ7uV8kF3L9J2wY==</X509Certificate>
+        </X509Data>
+      </KeyInfo>
+    </KeyDescriptor>
+    <SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+                         Location="http://mock-idp.casino.ctf/sso"/>
+  </IDPSSODescriptor>
+  <Signature xmlns="http://www.w3.org/2000/09/xmldsig#">
+    <SignedInfo>
+      <CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/>
+      <SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/>
+      <Reference URI="">
+        <Transforms>
+          <Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+          <Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/>
+        </Transforms>
+        <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+        <DigestValue>7Q9ZfHlEy8xVQmqgjbQ9CjP6S5g=</DigestValue>
+      </Reference>
+    </SignedInfo>
+    <SignatureValue>Base64EncodedSignatureHere==</SignatureValue>
+  </Signature>
+</EntityDescriptor>

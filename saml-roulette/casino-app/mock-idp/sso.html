@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SSO Endpoint - Mock IdP</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #1e1e1e;
+      color: #d4d4d4;
+    }
+    .container {
+      background: #252526;
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #3e3e42;
+    }
+    h1 {
+      color: #4ec9b0;
+      text-align: center;
+    }
+    .info-box {
+      background: #1e3a28;
+      border-left: 4px solid #4ec9b0;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 5px;
+    }
+    .warning-box {
+      background: #3a2e1e;
+      border-left: 4px solid #ce9178;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 5px;
+    }
+    code {
+      background: #1e1e1e;
+      padding: 2px 8px;
+      border-radius: 3px;
+      color: #ce9178;
+    }
+    a {
+      color: #4ec9b0;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .challenge-steps {
+      background: #2d2d30;
+      padding: 20px;
+      border-radius: 5px;
+      margin: 20px 0;
+    }
+    .challenge-steps ol {
+      line-height: 1.8;
+    }
+    .button {
+      display: inline-block;
+      padding: 15px 30px;
+      margin: 10px 5px;
+      background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: transform 0.2s;
+      text-align: center;
+    }
+    .button:hover {
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 Mock SSO Endpoint</h1>
+    
+    <div class="info-box">
+      <strong>⚠️ This is a CTF Challenge!</strong><br>
+      This Mock IdP doesn't actually process SAML requests. You need to craft your own SAML response manually to solve the challenge.
+    </div>
+
+    <div class="warning-box">
+      <strong>🎯 Challenge Objective:</strong><br>
+      Authenticate as <code>admin@casino.ctf</code> to access the vault and retrieve the flag!
+    </div>
+
+    <div class="challenge-steps">
+      <strong>📋 How to Proceed:</strong>
+      <ol>
+        <li>Download the <a href="/FederationMetadata/2007-06/FederationMetadata.xml">signed Federation Metadata</a></li>
+        <li>Study the <code>DOCTYPE</code> declaration and how it redefines namespaces</li>
+        <li>Read the <a href="/hints.txt">hints</a> to understand the XML namespace confusion attack</li>
+        <li>Examine the <a href="/sample-saml-response.xml">sample SAML response</a> structure</li>
+        <li>Craft a malicious SAML response that:
+          <ul>
+            <li>Contains a valid signature (from the metadata)</li>
+            <li>Has <code>admin@casino.ctf</code> as the NameID</li>
+            <li>Exploits namespace confusion to bypass validation</li>
+          </ul>
+        </li>
+        <li>Use the <a href="/tester.html">SAML Tester Tool</a> to submit your crafted response</li>
+      </ol>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="/tester.html" class="button">🔧 Open SAML Tester</a>
+      <a href="/hints.txt" class="button">💡 View Hints</a>
+      <a href="http://localhost:3000" class="button">🎰 Back to Casino</a>
+    </div>
+
+    <div style="margin-top: 40px; padding: 20px; background: #2d2d30; border-radius: 5px;">
+      <strong>💭 Key Concepts:</strong>
+      <ul>
+        <li>XML Signature Wrapping</li>
+        <li>DOCTYPE namespace redefinition</li>
+        <li>Dual XML parsing (validator vs parser)</li>
+        <li>WS-Federation metadata abuse</li>
+      </ul>
+    </div>
+
+    <div style="margin-top: 20px; font-size: 0.9em; opacity: 0.7; text-align: center;">
+      <p>This is an educational CTF challenge based on real-world SAML vulnerabilities</p>
+    </div>
+  </div>
+</body>
+</html>

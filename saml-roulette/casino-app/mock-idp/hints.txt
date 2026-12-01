@@ -1,0 +1,55 @@
+🎰 SAML Roulette Casino - Challenge Hints 🎰
+
+================================
+HINT #1: XML Signatures
+================================
+The FederationMetadata.xml contains a digitally signed XML document.
+XML signatures validate specific elements, but what if you could
+manipulate the document without breaking the signature?
+
+================================
+HINT #2: DOCTYPE Declaration
+================================
+Notice the DOCTYPE declaration at the top of FederationMetadata.xml:
+<!DOCTYPE EntityDescriptor [
+  <!ATTLIST Signature xmlns CDATA "http://www.w3.org/2000/09/xmldsig#">
+]>
+
+This looks interesting... What does ATTLIST do?
+
+================================
+HINT #3: Namespace Confusion
+================================
+When XML parsers process documents with DTD attribute declarations,
+they might interpret namespaces differently than signature validators.
+This is known as "namespace confusion" or "doctored namespace" attacks.
+
+================================
+HINT #4: WS-Federation Metadata
+================================
+The signed metadata is from a WS-Federation IdP. The structure contains
+a certificate that can be extracted and reused. But more importantly,
+the ENTIRE signed structure can be weaponized.
+
+================================
+HINT #5: The Attack
+================================
+1. Take the signed FederationMetadata.xml
+2. Notice the DOCTYPE redefines the Signature element's namespace
+3. Wrap your malicious SAML assertion inside this signed structure
+4. The signature validator will see the original (valid) signature
+5. But the SAML parser will extract YOUR modified assertion!
+
+================================
+HINT #6: Target
+================================
+You need to change the NameID from "player@casino.ctf" to "admin@casino.ctf"
+while keeping a valid XML signature.
+
+================================
+REFERENCE
+================================
+CVE-2017-11427: XML Signature Wrapping via Namespace Confusion
+Research: "On Breaking SAML: Be Whoever You Want to Be" (USENIX 2012)
+
+Good luck, and remember: The house always wins... unless you hack it! 🎲
